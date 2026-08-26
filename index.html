@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E-KMCR | WSPR Milanów</title>
+
+    <style>
+        :root{
+            --navy:#12324a;
+            --navy-dark:#0b2435;
+            --teal:#159a9c;
+            --teal-light:#e8f7f6;
+            --red:#c94b4b;
+            --text:#23323d;
+            --muted:#6f7d86;
+            --border:#dbe4e8;
+            --surface:#ffffff;
+            --background:#edf3f5;
+        }
+
+        *{box-sizing:border-box}
+
+        body{
+            margin:0;
+            color:var(--text);
+            font:15px "Segoe UI",Arial,sans-serif;
+            background:
+                linear-gradient(#0b2435cc,#0b2435cc),
+                url("tlo.jpg") center/cover fixed no-repeat;
+        }
+
+        .page{
+            max-width:920px;
+            margin:38px auto 60px;
+            padding:0 20px;
+        }
+
+        .topbar{
+            display:flex;
+            align-items:center;
+            gap:16px;
+            padding:18px 25px;
+            background:var(--navy-dark);
+            color:#fff;
+            border-radius:10px 10px 0 0;
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            width:70px;
+            height:54px;
+            flex-shrink:0;
+            border:0;
+            border-radius:0;
+            color:inherit;
+            font-size:inherit;
+            font-weight:normal;
+        }
+
+        .logo img{
+            display:block;
+            max-width:100%;
+            max-height:100%;
+            width:auto;
+            height:auto;
+            object-fit:contain;
+        }
+
+        .topbar strong{
+            display:block;
+            font-size:17px;
+            letter-spacing:.3px;
+        }
+
+        .topbar small{
+            display:block;
+            margin-top:3px;
+            color:#b9cbd3;
+        }
+
+        .content{
+            background:var(--background);
+            padding:22px;
+            border-radius:0 0 10px 10px;
+        }
+
+        .intro{
+            position:relative;
+            overflow:hidden;
+            padding:32px;
+            background:var(--surface);
+            border-left:6px solid var(--teal);
+            border-radius:8px;
+            box-shadow:0 8px 24px #102f4012;
+        }
+
+        .intro:after{
+            content:"EKMCR";
+            position:absolute;
+            right:25px;
+            bottom:15px;
+            color:#159a9c12;
+            font-size:58px;
+            font-weight:800;
+            letter-spacing:4px;
+        }
+
+        .kicker{
+            margin:0 0 10px;
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:1.5px;
+            text-transform:uppercase;
+        }
+
+        h1{
+            position:relative;
+            z-index:1;
+            margin:0 0 12px;
+            color:var(--navy);
+            font-size:30px;
+            font-weight:700;
+        }
+
+        .intro p{
+            position:relative;
+            z-index:1;
+            max-width:680px;
+            margin:0;
+            color:var(--muted);
+            line-height:1.65;
+        }
+
+        .required-note{
+            position:relative;
+            z-index:1;
+            margin:22px 0 0;
+            color:var(--red);
+            font-size:13px;
+        }
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:16px;
+            margin-top:16px;
+        }
+
+        .field-grid{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:18px;
+        }
+
+        .gcs-grid{
+            grid-template-columns:repeat(3,1fr);
+        }
+
+        .gcs-grid .option{
+            min-width:0;
+            overflow-wrap:anywhere;
+        }
+
+        .field label{
+            margin-bottom:8px;
+            font-size:14px;
+        }
+
+        .question{
+            padding:25px;
+            background:var(--surface);
+            border:1px solid var(--border);
+            border-radius:8px;
+            box-shadow:0 5px 16px #102f400d;
+        }
+
+        .question.full{
+            grid-column:1/-1;
+        }
+
+        .question-head{
+            display:flex;
+            align-items:flex-start;
+            gap:13px;
+            margin-bottom:20px;
+        }
+
+        .number{
+            display:grid;
+            place-items:center;
+            flex:none;
+            width:30px;
+            height:30px;
+            border-radius:7px;
+            background:var(--teal-light);
+            color:var(--teal);
+            font-weight:700;
+        }
+
+        label,
+        legend{
+            display:block;
+            margin:0;
+            padding:0;
+            color:var(--navy);
+            font-size:16px;
+            font-weight:650;
+        }
+
+        fieldset{
+            border:0;
+            margin:0;
+            padding:0;
+            min-width:0;
+        }
+
+        .required{
+            color:var(--red);
+        }
+
+        .text,
+        textarea{
+            width:100%;
+            padding:13px 14px;
+            border:1px solid var(--border);
+            border-radius:6px;
+            outline:0;
+            background:#fbfdfe;
+            color:var(--text);
+            font:inherit;
+            transition:.2s;
+        }
+
+        .text{
+            height:48px;
+        }
+
+        textarea{
+            min-height:125px;
+            resize:vertical;
+        }
+
+        .text::placeholder,
+        textarea::placeholder{
+            color:#9aa8af;
+        }
+
+        .text:focus,
+        textarea:focus{
+            border-color:var(--teal);
+            box-shadow:0 0 0 3px #159a9c1c;
+            background:#fff;
+        }
+
+        .options{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:10px;
+        }
+
+        .option{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            min-height:48px;
+            padding:12px 14px;
+            border:1px solid var(--border);
+            border-radius:6px;
+            background:#fff;
+            color:#40515b;
+            cursor:pointer;
+            font-weight:600;
+            transition:.2s;
+        }
+
+        .option:hover{
+            border-color:var(--teal);
+            background:var(--teal-light);
+        }
+
+        .option:has(input:checked){
+            border-color:var(--teal);
+            background:var(--teal-light);
+            color:var(--navy);
+            box-shadow:0 0 0 2px #159a9c26;
+        }
+
+        .option:focus-within{
+            border-color:var(--teal);
+            box-shadow:0 0 0 3px #159a9c1c;
+        }
+
+        .option input{
+            width:17px;
+            height:17px;
+            accent-color:var(--teal);
+        }
+
+        .error{
+            display:none;
+            margin-top:10px;
+            color:var(--red);
+            font-size:13px;
+        }
+
+        .actions{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-top:20px;
+        }
+
+        button{
+            border:0;
+            border-radius:6px;
+            padding:13px 24px;
+            font:600 14px inherit;
+            cursor:pointer;
+        }
+
+        .submit{
+            background:var(--teal);
+            color:#fff;
+            box-shadow:0 5px 12px #159a9c40;
+        }
+
+        .submit:hover{
+            background:#107f81;
+        }
+
+        .reset{
+            background:transparent;
+            color:var(--navy);
+        }
+
+        .reset:hover{
+            background:#ffffff55;
+        }
+
+        .footer{
+            margin-top:18px;
+            color:#dbe7eb;
+            font-size:12px;
+            font-weight:700;
+            text-align:center;
+        }
+
+        @media(max-width:700px){
+            .page{
+                margin-top:12px;
+                padding:0 10px;
+            }
+
+            .content{
+                padding:12px;
+            }
+
+            .intro{
+                padding:25px 21px;
+            }
+
+            h1{
+                font-size:25px;
+            }
+
+            .form-grid{
+                grid-template-columns:1fr;
+            }
+
+            .question.full{
+                grid-column:auto;
+            }
+
+            .options{
+                grid-template-columns:1fr;
+            }
+
+            .gcs-grid{
+                grid-template-columns:1fr;
+            }
+
+            .actions{
+                flex-direction:column-reverse;
+                gap:8px;
+            }
+
+            button{
+                width:100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <header class="topbar">
+            <div class="logo">
+    <img src="unnamed.jpg" alt="Logo WSPR Milanów">
+</div>
+            <div>
+                <strong>WSPR Milanów</strong>
+                <small>Elektroniczna Karta Medycznych Czynności Ratunkowych</small>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="intro">
+                <p class="kicker">Dokumentacja medyczna</p>
+                <h1>E-KMCR</h1>
+                <p>
+                    Formularz służy do zebrania informacji dotyczących przebiegu
+                    interwencji oraz dodatkowych uwag zespołu ratownictwa medycznego.
+                </p>
+                <p class="required-note">* Pole wymagane</p>
+            </section>
+
+            <form id="form">
+                <div class="form-grid">
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">01</div>
+                            <label>Informacje o wyjeździe</label>
+                        </div>
+
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="departureDate">Data wyjazdu <span class="required">*</span></label>
+                                <input class="text" type="date" id="departureDate" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="departureTime">Godzina wyjazdu <span class="required">*</span></label>
+                                <input class="text" type="time" id="departureTime" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="returnTime">Godzina powrotu</label>
+                                <input class="text" type="time" id="returnTime">
+                            </div>
+
+                            <div class="field">
+                                <label>Oznaczenie ambulansu <span class="required">*</span></label>
+                                <div class="options compact">
+                                    <label class="option"><input type="radio" name="ambulance" required> P</label>
+                                    <label class="option"><input type="radio" name="ambulance"> P (Kontener)</label>
+                                    <label class="option"><input type="radio" name="ambulance"> S</label>
+                                    <label class="option"><input type="radio" name="ambulance"> S (Kontener)</label>
+                                    <label class="option"><input type="radio" name="ambulance"> ASR</label>
+                                    <label class="option"><input type="radio" name="ambulance"> MotoAmbulans</label>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">02</div>
+                            <label for="place">Miejsce zdarzenia <span class="required">*</span></label>
+                        </div>
+                        <input class="text" id="place" placeholder="Wpisz miejsce zdarzenia" required>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">03</div>
+                            <label>Parametry <span class="required">*</span></label>
+                        </div>
+
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="saturation">Saturacja <span class="required">*</span></label>
+                                <input class="text" id="saturation" placeholder="Np. 98%" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="bloodPressure">Ciśnienie <span class="required">*</span></label>
+                                <input class="text" id="bloodPressure" placeholder="Np. 120/80 mmHg" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="pulse">Puls <span class="required">*</span></label>
+                                <input class="text" id="pulse" placeholder="Np. 75/min" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="glucose">Glukoza <span class="required">*</span></label>
+                                <input class="text" id="glucose" placeholder="Np. 95 mg/dl" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="respiratoryRate">Częstość oddechów <span class="required">*</span></label>
+                                <input class="text" id="respiratoryRate" type="number" min="0" placeholder="Oddechy na minutę" required>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">04</div>
+                            <label>Badanie EKG</label>
+                        </div>
+
+                        <div class="options">
+                            <label class="option"><input type="radio" name="ekgRhythm"> Rytm zatokowy</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> VF</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> Migotanie przedsionków</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> VT</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> Asystolia</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> PEA</label>
+                        </div>
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">05</div>
+                            <label>Wywiad AVPU <span class="required">*</span></label>
+                        </div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="avpu" required> A – spontaniczna</label>
+                            <label class="option"><input type="radio" name="avpu"> V – na głos</label>
+                            <label class="option"><input type="radio" name="avpu"> P – na ból</label>
+                            <label class="option"><input type="radio" name="avpu"> U – brak</label>
+                        </div>
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">06</div>
+                            <label>Badanie ABC</label>
+                        </div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="abcAirway" required> A – drożne drogi oddechowe</label>
+                            <label class="option"><input type="radio" name="abcAirway"> A – niedrożne drogi oddechowe</label>
+                            <label class="option"><input type="radio" name="abcBreathing" required> B – oddech prawidłowy</label>
+                            <label class="option"><input type="radio" name="abcBreathing"> B – oddech nieprawidłowy</label>
+                            <label class="option"><input type="radio" name="abcCirculation" required> C – krążenie prawidłowe</label>
+                            <label class="option"><input type="radio" name="abcCirculation"> C – krążenie nieprawidłowe</label>
+                        </div>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">07</div>
+                            <label>Badanie GCS</label>
+                        </div>
+
+                        <div class="field-grid gcs-grid">
+                            <fieldset>
+                                <legend>Otwieranie oczu (E)</legend>
+                                <div class="options">
+                                    <label class="option"><input type="radio" name="gcsEyes"> 4 - spontaniczne</label>
+                                    <label class="option"><input type="radio" name="gcsEyes"> 3 - na głos</label>
+                                    <label class="option"><input type="radio" name="gcsEyes"> 2 - na ból</label>
+                                    <label class="option"><input type="radio" name="gcsEyes"> 1 - brak</label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Odpowiedź słowna (V)</legend>
+                                <div class="options">
+                                    <label class="option"><input type="radio" name="gcsVerbal"> 5 - zorientowana</label>
+                                    <label class="option"><input type="radio" name="gcsVerbal"> 4 - splątana</label>
+                                    <label class="option"><input type="radio" name="gcsVerbal"> 3 - niezrozumiałe słowa</label>
+                                    <label class="option"><input type="radio" name="gcsVerbal"> 2 - niezrozumiałe dźwięki</label>
+                                    <label class="option"><input type="radio" name="gcsVerbal"> 1 - brak</label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Odpowiedź ruchowa (M)</legend>
+                                <div class="options">
+                                    <label class="option"><input type="radio" name="gcsMotor"> 6 - wykonuje polecenia</label>
+                                    <label class="option"><input type="radio" name="gcsMotor"> 5 - lokalizuje ból</label>
+                                    <label class="option"><input type="radio" name="gcsMotor"> 4 - wycofuje na ból</label>
+                                    <label class="option"><input type="radio" name="gcsMotor"> 3 - zgięcie na ból</label>
+                                    <label class="option"><input type="radio" name="gcsMotor"> 2 - wyprost na ból</label>
+                                    <label class="option"><input type="radio" name="gcsMotor"> 1 - brak</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">08</div>
+                            <label>Wywiad Sample <span class="required">*</span></label>
+                        </div>
+
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="sampleS">S - <span class="required">*</span></label>
+                                <input class="text" id="sampleS" placeholder="Objawy i dolegliwości" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="sampleA">A - <span class="required">*</span></label>
+                                <input class="text" id="sampleA" placeholder="Alergie" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="sampleM">M - <span class="required">*</span></label>
+                                <input class="text" id="sampleM" placeholder="Przyjmowane leki" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="sampleP">P - <span class="required">*</span></label>
+                                <input class="text" id="sampleP" placeholder="Przebyte choroby" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="sampleL">L - <span class="required">*</span></label>
+                                <input class="text" id="sampleL" placeholder="Ostatni posiłek" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="sampleE">E - <span class="required">*</span></label>
+                                <input class="text" id="sampleE" placeholder="Okoliczności zdarzenia" required>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">09</div>
+                            <label for="symptoms">Objawy i kody ICD-10 <span class="required">*</span></label>
+                        </div>
+                        <textarea id="symptoms" placeholder="Np. zatrucie gazem – Y35.2.0" required></textarea>
+                        <p class="hint">Wszystkie kody ICD-10 znajdziecie w kompendium na Discordzie.</p>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">10</div>
+                            <label>Stany nagłe</label>
+                        </div>
+
+                        <div class="options emergency-list">
+                            <label class="option"><input type="checkbox"> Ciało obce w ciele, w tym rany postrzałowe</label>
+                            <label class="option"><input type="checkbox"> Krwotok wewnętrzny</label>
+                            <label class="option"><input type="checkbox"> Krwotok tętniczy</label>
+                            <label class="option"><input type="checkbox"> Uraz kręgosłupa</label>
+                            <label class="option"><input type="checkbox"> Ciąża</label>
+                            <label class="option"><input type="checkbox"> Poród</label>
+                            <label class="option"><input type="checkbox"> Choroba zakaźna</label>
+                            <label class="option"><input type="checkbox"> Zachowania agresywne</label>
+                            <label class="option"><input type="checkbox"> Zachowania autoagresywne</label>
+                        </div>
+
+                        <input class="text" placeholder="Inne stany nagłe">
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">11</div>
+                            <label for="medicines">Podane leki i wyroby medyczne <span class="required">*</span></label>
+                        </div>
+                        <textarea id="medicines" placeholder="Nazwa, dawka, droga podania..." required></textarea>
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">12</div>
+                            <label for="procedures">Wykonane czynności medyczne <span class="required">*</span></label>
+                        </div>
+                        <textarea id="procedures" placeholder="Opisz wykonane czynności..." required></textarea>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">13</div>
+                            <label for="recommendations">Zalecenia / uwagi kierownika zespołu</label>
+                        </div>
+                        <textarea id="recommendations" placeholder="Wpisz zalecenia lub dodatkowe uwagi"></textarea>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">14</div>
+                            <label>Transport do szpitala <span class="required">*</span></label>
+                        </div>
+
+                        <div class="options">
+                            <label class="option"><input type="radio" name="transport" required> Tak</label>
+                            <label class="option"><input type="radio" name="transport"> Nie</label>
+                            <label class="option"><input type="radio" name="transport"> Odmowa transportu</label>
+                            <label class="option"><input type="radio" name="transport"> Odmowa przyjęcia pacjenta</label>
+                        </div>
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">15</div>
+                            <label for="patient">Imię i nazwisko pacjenta</label>
+                        </div>
+                        <input class="text" id="patient" placeholder="Wpisz dane pacjenta">
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">16</div>
+                            <label for="signature">Podpis kierownika ZRM</label>
+                        </div>
+                        <input class="text" id="signature"
+                               placeholder="Tytuł, imię i nazwisko, np. mgr Andrzej Majewski">
+                    </section>
+
+                </div>
+
+                <div class="actions">
+                    <button class="reset" type="reset">Wyczyść formularz</button>
+                    <button class="submit" type="submit">Zapisz i prześlij</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">©️2026 MAJES_111</div>
+    </main>
+<script>
+const DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1542176282760974357/MltI55jbzszUXKGWIDTcUHVnnkLfZYOV4KR3U-r1xXz6PyOFteJDJeHZFLivl9Vb9twF";
+const form = document.getElementById("form");
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const groupedFields = new Map();
+    const processedRadios = new Set();
+
+    function addField(question, value) {
+        if (!groupedFields.has(question)) groupedFields.set(question, []);
+        groupedFields.get(question).push(value);
+    }
+
+    form.querySelectorAll("input, textarea, select").forEach(element => {
+        const type = element.type;
+
+        if (type === "radio") {
+            if (processedRadios.has(element.name)) return;
+            processedRadios.add(element.name);
+
+            const selected = form.querySelector(
+                `input[name="${CSS.escape(element.name)}"]:checked`
+            );
+
+            if (selected) {
+                addField(
+                    getQuestionName(element),
+                    selected.parentElement.innerText.trim()
+                );
+            }
+            return;
+        }
+
+        if (type === "checkbox") return;
+
+        if (element.value.trim()) {
+            const fieldLabel = element.closest(".field")?.querySelector("label");
+            const answer = fieldLabel
+                ? `${fieldLabel.innerText.replace("*", "").trim()} ${element.value.trim()}`
+                : element.value.trim();
+
+            addField(getQuestionName(element), answer);
+        }
+    });
+
+    const checkboxGroups = new Map();
+
+    form.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        const question = getQuestionName(checkbox);
+        if (!checkboxGroups.has(question)) checkboxGroups.set(question, []);
+
+        if (checkbox.checked) {
+            checkboxGroups.get(question).push(
+                checkbox.parentElement.innerText.trim()
+            );
+        }
+    });
+
+    checkboxGroups.forEach((answers, question) => {
+        addField(
+            question,
+            answers.length ? answers.join(", ") : "Brak zaznaczonych"
+        );
+    });
+
+    const fields = Array.from(groupedFields, ([name, values]) => ({
+        name,
+        value: values.join("\n"),
+        inline: false
+    }));
+
+    const response = await fetch(DISCORD_WEBHOOK, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: "E-KMCR",
+            embeds: [{
+                title: "🚑 Nowa karta medycznych czynności ratunkowych",
+                description: "E-KMCR • WSPR Milanów",
+                color: 0x159a9c,
+                fields: fields.slice(0, 25),
+                footer: {
+                    text: "E-KMCR • WSPR Milanów"
+                },
+                timestamp: new Date().toISOString()
+            }]
+        })
+    });
+
+    if (response.ok) {
+        alert("Karta została wysłana na Discorda.");
+        form.reset();
+    } else {
+        alert("Nie udało się wysłać karty.");
+    }
+});
+
+function getQuestionName(element) {
+    const question = element.closest(".question");
+    const label = question?.querySelector(".question-head label");
+
+    return label
+        ? label.innerText.replace("*", "").trim()
+        : element.id || "Odpowiedź";
+}
+</script>
+</body>
+</html>
